@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Study Note</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar: memo list -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>메모</h1>
+        <button id="btn-new" title="새 메모 (⌘N)">+</button>
+      </div>
+      <input type="text" id="search" placeholder="검색..." />
+      <ul id="memo-list"></ul>
+    </aside>
+
+    <!-- Editor panel -->
+    <main class="editor" id="editor">
+      <div class="empty-state" id="empty-state">
+        <p>메모를 선택하거나 새 메모를 만드세요</p>
+      </div>
+
+      <div class="editor-content" id="editor-content" style="display:none">
+        <div class="editor-top">
+          <input type="text" id="memo-title" placeholder="제목" />
+        </div>
+        <textarea id="memo-content" placeholder="내용을 입력하세요..."></textarea>
+
+        <!-- Todos -->
+        <div class="todos-section">
+          <div class="todos-header">
+            <h3>할 일</h3>
+            <button id="btn-add-todo">+ 추가</button>
+          </div>
+          <div id="todo-list"></div>
+        </div>
+
+        <div class="editor-actions">
+          <button id="btn-save" class="btn-primary" title="저장 (⌘S)">저장</button>
+          <button id="btn-delete" class="btn-danger">삭제</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
